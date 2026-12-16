@@ -37,7 +37,11 @@ while True:
 
 
     if choice == '1':
-        task = input("Enter the task: ")
+        # strip() removes spaces, so a task of only spaces counts as empty
+        task = input("Enter the task: ").strip()
+        if task == "":
+            print("Task cannot be empty.")
+            continue
         tasks.append(task)
         save_tasks()
         print(f"Task '{task}' added.")
