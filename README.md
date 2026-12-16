@@ -5,14 +5,14 @@ A beginner-friendly Python to-do list application that helps users manage their 
 
 - Add new tasks
 - View existing tasks
-- Mark tasks as completed
-- Delete tasks
-- Store tasks using a file
+- Remove a task by its number
+- Clear all tasks
+- Store tasks in a file (`tasks.txt`)
 
 ## How It Works
 
 1. The user selects an option from the menu.
-2. Tasks can be added, viewed, completed, or removed.
+2. Tasks can be added, viewed, removed, or cleared.
 3. The program saves task information so it can be accessed later.
 
 ## How to Run
@@ -21,7 +21,7 @@ A beginner-friendly Python to-do list application that helps users manage their 
 2. Download or clone this repository.
 3. Run the file:
 
-python todo_list.py
+python to_do_list.py
 
 ## Technologies Used
 
