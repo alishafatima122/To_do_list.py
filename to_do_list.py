@@ -59,7 +59,12 @@ while True:
 
             for index, task in enumerate(tasks, start=1):
                 print(f"{index}. {task}")
-            task_number = int(input("Enter task number to remove: "))
+            # int() crashes on letters, so we catch that with try/except
+            try:
+                task_number = int(input("Enter task number to remove: "))
+            except ValueError:
+                print("Invalid input! Please enter a number.")
+                continue
 
             if 1 <= task_number <= len(tasks):
                 removed_task = tasks.pop(task_number - 1)
