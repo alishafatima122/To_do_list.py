@@ -2,11 +2,16 @@
 # To-Do List Application
 # language: Python
 #===========================
+import sys
+
 tasks = []
 
 try:
     with open("tasks.txt", "r") as file:
         for line in file:
+            # skip empty lines so they don't show as empty tasks
+            if line.strip() == "":
+                continue
             tasks.append(line.strip())
 
 except FileNotFoundError:
@@ -19,6 +24,15 @@ def save_tasks():
 
         for task in tasks:
             file.write(task + "\n")
+
+# Ctrl-D (end of input) makes input() raise EOFError,
+# so we catch it and close the program nicely instead of crashing
+def get_input(prompt):
+    try:
+        return input(prompt)
+    except EOFError:
+        print("\nExiting the application.")
+        sys.exit()
 
 while True:
 
@@ -33,12 +47,12 @@ while True:
     print("5. Exit")
 
 
-    choice = input("Enter your choice: ")
+    choice = get_input("Enter your choice: ")
 
 
     if choice == '1':
         # strip() removes spaces, so a task of only spaces counts as empty
-        task = input("Enter the task: ").strip()
+        task = get_input("Enter the task: ").strip()
         if task == "":
             print("Task cannot be empty.")
             continue
@@ -65,7 +79,7 @@ while True:
                 print(f"{index}. {task}")
             # int() crashes on letters, so we catch that with try/except
             try:
-                task_number = int(input("Enter task number to remove: "))
+                task_number = int(get_input("Enter task number to remove: "))
             except ValueError:
                 print("Invalid input! Please enter a number.")
                 continue
